@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Our Work | vistaH</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+  /* ===== Work Hero ===== */
+  .work-hero{
+    position:relative;
+    min-height:46vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    background:
+      linear-gradient(rgba(15,20,18,0.72), rgba(15,20,18,0.72)),
+      url('BULDING.jpg') center/cover no-repeat;
+  }
+  .work-hero .overlay{
+    color:#f3efe6;
+    font-family:'Poppins', sans-serif;
+  }
+  .work-hero h1{
+    font-family:'Playfair Display', serif;
+    font-size:2.8rem;
+    margin:0 0 10px;
+    letter-spacing:0.02em;
+  }
+  .work-hero p{
+    font-size:1.05rem;
+    color:rgba(243,239,230,0.8);
+    margin:0;
+  }
+
+  /* ===== Our Work Section ===== */
+  .our-work{
+    padding:80px 24px 90px;
+    background:#faf8f3;
+  }
+  .our-work .section-title{
+    text-align:center;
+    margin-bottom:50px;
+  }
+  .our-work .section-title h2{
+    font-family:'Playfair Display', serif;
+    font-size:2.2rem;
+    color:#15201c;
+    margin:0 0 12px;
+  }
+  .our-work .section-title .line{
+    width:60px;
+    height:3px;
+    background:#b8924a;
+    margin:0 auto;
+  }
+
+  .work-grid{
+    max-width:1180px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:32px;
+  }
+
+  .work-card{
+    position:relative;
+    overflow:hidden;
+    border-radius:10px;
+    aspect-ratio: 4 / 3;
+    box-shadow:0 10px 30px rgba(21,32,28,0.12);
+    cursor:pointer;
+
+    opacity:0;
+    transform:translateY(36px);
+    transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  .work-card.in-view{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  .work-card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transition:transform 0.6s cubic-bezier(.2,.8,.2,1), filter 0.6s ease;
+    filter:saturate(0.92) brightness(0.92);
+  }
+
+  .work-card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(180deg, rgba(15,20,18,0) 35%, rgba(15,20,18,0.92) 100%);
+    z-index:1;
+    opacity:0.75;
+    transition:opacity 0.4s ease;
+  }
+
+  .work-content{
+    position:absolute;
+    left:0; right:0; bottom:0;
+    z-index:2;
+    padding:22px 24px;
+    color:#f3efe6;
+    font-family:'Poppins', sans-serif;
+    transform:translateY(8px);
+    transition:transform 0.45s ease;
+  }
+  .work-content h3{
+    font-family:'Playfair Display', serif;
+    font-size:1.25rem;
+    margin:0 0 6px;
+    color:#fff;
+  }
+  .work-content p{
+    font-size:0.88rem;
+    line-height:1.45;
+    margin:0;
+    color:rgba(243,239,230,0.75);
+    max-height:0;
+    opacity:0;
+    overflow:hidden;
+    transition:max-height 0.45s ease, opacity 0.4s ease;
+  }
+
+  .work-card::after{
+    content:"";
+    position:absolute;
+    left:24px;
+    bottom:0;
+    width:34px;
+    height:2px;
+    background:#b8924a;
+    z-index:2;
+    transform:scaleX(0);
+    transform-origin:left;
+    transition:transform 0.4s ease, bottom 0.45s ease;
+  }
+
+  .work-card:hover img{
+    transform:scale(1.08);
+    filter:saturate(1) brightness(1);
+  }
+  .work-card:hover::before{
+    opacity:0.92;
+  }
+  .work-card:hover .work-content{
+    transform:translateY(0);
+  }
+  .work-card:hover .work-content p{
+    max-height:80px;
+    opacity:1;
+    margin-top:6px;
+  }
+  .work-card:hover::after{
+    transform:scaleX(1);
+    bottom:14px;
+  }
+
+  /* staggered entrance delay */
+  .work-card:nth-child(1){transition-delay:0.05s;}
+  .work-card:nth-child(2){transition-delay:0.15s;}
+  .work-card:nth-child(3){transition-delay:0.25s;}
+  .work-card:nth-child(4){transition-delay:0.05s;}
+  .work-card:nth-child(5){transition-delay:0.15s;}
+  .work-card:nth-child(6){transition-delay:0.25s;}
+
+  @media (max-width:980px){
+    .work-grid{grid-template-columns:repeat(2, 1fr);}
+  }
+  @media (max-width:620px){
+    .work-grid{grid-template-columns:1fr;}
+    .work-hero h1{font-size:2.1rem;}
+  }
+
+  /* ===== Footer (shared) ===== */
+  :root{
+    --vh-ink:#15201c;
+    --vh-cream:#f3efe6;
+    --vh-gold:#b8924a;
+    --vh-line: rgba(243,239,230,0.16);
+  }
+  footer.vistah{
+    background:var(--vh-ink);
+    color:var(--vh-cream);
+    padding:60px 32px 24px;
+    font-family:'Poppins', sans-serif;
+  }
+  .footer-grid{
+    max-width:1140px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns: 1.3fr 1fr 1fr 1.4fr;
+    gap:40px;
+  }
+  .footer-brand img{
+    height:42px;
+    margin-bottom:14px;
+    filter:brightness(0) invert(1);
+  }
+  .footer-brand p{
+    margin:0;
+    font-size:0.92rem;
+    line-height:1.6;
+    color:rgba(243,239,230,0.7);
+    max-width:280px;
+  }
+  .footer-links h3,
+  .footer-map h3{
+    font-family:'Playfair Display', serif;
+    font-size:0.82rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--vh-gold);
+    margin:0 0 16px;
+  }
+  .footer-links ul{
+    list-style:none;
+    margin:0;padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .footer-links a{
+    color:var(--vh-cream);
+    text-decoration:none;
+    font-size:0.95rem;
+    opacity:0.85;
+    transition:opacity 0.2s, padding-left 0.2s;
+    display:inline-block;
+  }
+  .footer-links a:hover{
+    opacity:1;
+    padding-left:4px;
+    color:var(--vh-gold);
+  }
+  .map-frame{
+    width:100%;
+    height:170px;
+    border:1px solid var(--vh-line);
+    border-radius:6px;
+    overflow:hidden;
+  }
+  .map-frame iframe{
+    width:100%;height:100%;border:0;filter:grayscale(0.25) contrast(1.05);
+  }
+  .footer-bottom{
+    max-width:1140px;
+    margin:40px auto 0;
+    padding-top:18px;
+    border-top:1px solid var(--vh-line);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    font-size:0.8rem;
+    color:rgba(243,239,230,0.55);
+  }
+  .footer-bottom a{color:inherit;text-decoration:none;}
+  .footer-bottom a:hover{color:var(--vh-gold);}
+  @media (max-width:860px){.footer-grid{grid-template-columns:1fr 1fr;gap:32px;}}
+  @media (max-width:520px){.footer-grid{grid-template-columns:1fr;}}
+</style>
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+<header>
+<nav class="navbar">
+
+    <div class="logo">
+        <img src="Vistah_Logo PNG-02.png" alt="vistaH Logo">
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="work.html">Our Works</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <a href="contact.html" class="nav-btn">Get Quote</a>
+
+</nav>
+</header>
+
+<!-- Work Hero -->
+<section class="work-hero">
+    <div class="overlay">
+        <h1>Our Work</h1>
+        <p>Building Excellence. Creating Legacy.</p>
+    </div>
+</section>
+
+<!-- Our Work -->
+<section class="our-work">
+
+    <div class="section-title">
+        <h2>Featured Projects</h2>
+        <div class="line"></div>
+    </div>
+
+    <div class="work-grid">
+
+        <div class="work-card">
+            <img src="BULDING.jpg" alt="Luxury Residential Tower">
+            <div class="work-content">
+                <h3>Luxury Residential Tower</h3>
+                <p>Premium residential development with modern architecture.</p>
+            </div>
+        </div>
+
+        <div class="work-card">
+            <img src="project2.jpg" alt="Commercial Business Center">
+            <div class="work-content">
+                <h3>Commercial Business Center</h3>
+                <p>World-class office and retail infrastructure.</p>
+            </div>
+        </div>
+
+        <div class="work-card">
+            <img src="project3.jpg" alt="Industrial Facility">
+            <div class="work-content">
+                <h3>Industrial Facility</h3>
+                <p>Advanced industrial engineering and construction.</p>
+            </div>
+        </div>
+
+        <div class="work-card">
+            <img src="BULDING.jpg" alt="Infrastructure Project">
+            <div class="work-content">
+                <h3>Infrastructure Project</h3>
+                <p>Modern infrastructure built for future generations.</p>
+            </div>
+        </div>
+
+        <div class="work-card">
+            <img src="BULDING.jpg" alt="Luxury Villas">
+            <div class="work-content">
+                <h3>Luxury Villas</h3>
+                <p>Elegant living spaces crafted with precision.</p>
+            </div>
+        </div>
+
+        <div class="work-card">
+            <img src="BULDING.jpg" alt="Mixed Use Development">
+            <div class="work-content">
+                <h3>Mixed Use Development</h3>
+                <p>Combining commercial and residential excellence.</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Footer -->
+<footer class="vistah">
+    <div class="footer-grid">
+
+        <div class="footer-brand">
+            <img src="Vistah_Logo PNG-02.png" alt="vistaH Logo">
+            <p>Building the future through innovation, engineering excellence and quality construction — creating a legacy that lasts.</p>
+        </div>
+
+        <div class="footer-links">
+            <h3>Explore</h3>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="work.html">Our Works</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-links">
+            <h3>Connect</h3>
+            <ul>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-map">
+            <h3>Find Us</h3>
+            <div class="map-frame">
+                <iframe
+                    src="https://maps.google.com/maps?q=Chennai&t=&z=12&ie=UTF8&iwloc=&output=embed"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <span>&copy; 2026 vistaH. All rights reserved.</span>
+        <span><a href="contact.html">Request a Consultation</a></span>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+  // Reveal work cards as they scroll into view
+  const cards = document.querySelectorAll('.work-card');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        entry.target.classList.add('in-view');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  cards.forEach(card => observer.observe(card));
+</script>
+
+</body>
+</html>
